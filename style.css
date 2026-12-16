@@ -1,0 +1,18 @@
+.grid-box {
+    align-self: center;     
+    /* align self works for flex items!! to do*/
+    background-color: yellow;
+    display: grid;
+    grid-template-rows:repeat(6, 100px);
+    grid-template-columns: repeat(7, 100px);
+    max-height: fit-content;
+    max-width: fit-content;
+    gap: 10px;
+    /* cursor: pointer; */
+}
+
+.cell {
+    background-color: beige;
+    border-radius: 50%;
+    cursor: pointer;
+}
