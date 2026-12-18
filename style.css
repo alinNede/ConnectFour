@@ -1,7 +1,7 @@
 .grid-box {
     align-self: center;     
     /* align self works for flex items!! to do*/
-    background-color: yellow;
+    background-color: rgb(121, 104, 12);
     display: grid;
     grid-template-rows:repeat(6, 100px);
     grid-template-columns: repeat(7, 100px);
@@ -12,7 +12,7 @@
 }
 
 .cell {
-    background-color: beige;
+    background-color: rgb(224, 221, 221);
     border-radius: 50%;
     cursor: pointer;
 }

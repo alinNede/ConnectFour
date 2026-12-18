@@ -25,7 +25,7 @@ class Cell extends HTMLElement {
 }
 
 class Grid extends HTMLElement {
-    #cells
+    #cellGrid;
 
     constructor() {
         super();
@@ -46,7 +46,22 @@ class Grid extends HTMLElement {
     }
 }
 
+class Game {
+    #board
+    #currentPlayer
+    #session
+
+    constructor() {
+        this.#board = new Grid();
+        document.getElementById("table-content").appendChild(this.#board);
+        this.#session = true;
+        this.#currentPlayer = 1;
+    }
+
+    
+}   
+
 window.customElements.define("cell-element", Cell);
 window.customElements.define("grid-element", Grid);
 
-document.getElementById("table-content").appendChild(new Grid());
+new Game();
