@@ -6,6 +6,7 @@ class Cell extends HTMLElement {
 
     constructor(row, col) {
         super();
+        this.#state = 0;
         this.#rowId = row;
         this.#colId = col;
     }
@@ -19,9 +20,20 @@ class Cell extends HTMLElement {
 
     #handleClick() {
         this.dispatchEvent(new CustomEvent("cell-click", {
-            detail: this.#colId
+            detail: this,
+            bubbles: true
         }));
     }
+
+    getState() {
+        return this.#state;
+    }
+
+    getColumn() {
+        return this.#colId;
+    }
+
+
 }
 
 class Grid extends HTMLElement {
@@ -29,11 +41,12 @@ class Grid extends HTMLElement {
 
     constructor() {
         super();
-    }
+    }   
 
     connectedCallback() {
         this.classList.add("grid-box");
         this.#buildCells();
+        this.#cellGrid = Array.from({length: 6}, () => Array(7).fill(0));
     }    
 
     #buildCells() {
@@ -44,6 +57,31 @@ class Grid extends HTMLElement {
             }
         }
     }
+
+    isFullColumn(column) {
+        if (this.#cellGrid[0][column] !== 0) {
+            return true;
+        }
+        return false;
+    }
+
+    checkWin(player) {
+        for (let row = 0; row < 6; row++) {
+            for (let col = 0; col < 4; col++) {
+                if (this.#cellGrid[row][col] === player &&
+                    this.#cellGrid[row][col + 1] === player &&
+                    this.#cellGrid[row][col + 2] === player &&
+                    this.#cellGrid[row][col + 3] === player) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    handleTurn(column, player) {
+        
+    }
 }
 
 class Game {
@@ -53,12 +91,34 @@ class Game {
 
     constructor() {
         this.#board = new Grid();
+        this.#board.addEventListener("cell-click", (event) => {
+            this.#playerClickEvent(event.detail);
+        });
         document.getElementById("table-content").appendChild(this.#board);
         this.#session = true;
         this.#currentPlayer = 1;
+        
     }
 
-    
+    #playerClickEvent(cell) {
+        if (cell.getState() !== 0 || this.#board.isFullColumn(cell.getColumn()) || !this.#session) {
+            return;
+        }
+        this.#board.handleTurn(cell.getColumn(), this.#currentPlayer);
+        if  (this.#board.checkWin(this.#currentPlayer)) {
+            alert(`Player ${this.#currentPlayer} wins!`);
+            this.#session = false;
+        }       
+        this.#changePlayer();
+    }    
+
+    #changePlayer() {
+        if (this.#currentPlayer == 1) {
+            this.#currentPlayer = 2;
+        } else {
+            this.#currentPlayer = 1;
+        }
+    }
 }   
 
 window.customElements.define("cell-element", Cell);
