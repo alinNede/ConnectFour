@@ -1,6 +1,5 @@
 .grid-box {
-    align-self: center;     
-    /* align self works for flex items!! to do*/
+    margin: 0 auto;    
     background-color: rgb(121, 104, 12);
     display: grid;
     grid-template-rows:repeat(6, 100px);
@@ -8,7 +7,6 @@
     max-height: fit-content;
     max-width: fit-content;
     gap: 10px;
-    /* cursor: pointer; */
 }
 
 .cell {
@@ -17,10 +15,10 @@
     cursor: pointer;
 }
 
-.player1 {
+.player-1 {
     background-color: red;
 }
 
-.player2 {
+.player-2 {
     background-color: yellow;
 }

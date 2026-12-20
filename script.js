@@ -119,8 +119,8 @@ class Game {
         }
         this.#board.handleTurn(cell.getColumn(), this.#currentPlayer);
         if  (this.#board.checkWin(this.#currentPlayer)) {
-            alert(`Player ${this.#currentPlayer} wins!`);
             this.#session = false;
+            setTimeout(() => alert(`Player ${this.#currentPlayer} wins!`), 50);
             return;
         }       
         this.#changePlayer();
