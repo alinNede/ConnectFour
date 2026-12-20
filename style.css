@@ -16,3 +16,11 @@
     border-radius: 50%;
     cursor: pointer;
 }
+
+.player1 {
+    background-color: red;
+}
+
+.player2 {
+    background-color: yellow;
+}
