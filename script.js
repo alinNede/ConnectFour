@@ -75,10 +75,10 @@ class Grid extends HTMLElement {
     checkWin(player) {
         for (let row = 0; row < 6; row++) {
             for (let col = 0; col < 4; col++) {
-                if (this.#cellGrid[row][col] === player &&
-                    this.#cellGrid[row][col + 1] === player &&
-                    this.#cellGrid[row][col + 2] === player &&
-                    this.#cellGrid[row][col + 3] === player) {
+                if (this.#cellGrid[row][col].getState() === player &&
+                    this.#cellGrid[row][col + 1].getState() === player &&
+                    this.#cellGrid[row][col + 2].getState() === player &&
+                    this.#cellGrid[row][col + 3].getState() === player) {
                     return true;
                 }
             }
@@ -114,13 +114,14 @@ class Game {
     }
 
     #playerClickEvent(cell) {
-        if (cell.getState() !== 0 || this.#board.isFullColumn(cell.getColumn()) || !this.#session) {
+        if (this.#board.isFullColumn(cell.getColumn()) || !this.#session) {
             return;
         }
         this.#board.handleTurn(cell.getColumn(), this.#currentPlayer);
         if  (this.#board.checkWin(this.#currentPlayer)) {
             alert(`Player ${this.#currentPlayer} wins!`);
             this.#session = false;
+            return;
         }       
         this.#changePlayer();
     }    
