@@ -1,14 +1,12 @@
 class Cell extends HTMLElement {
-    #rowId
     #colId
     // ocupied by player1: "1" ocupied by player2: "2"
     #state
 
-    constructor(row, col) {
+    constructor(column) {
         super();
         this.#state = 0;
-        this.#rowId = row;
-        this.#colId = col;
+        this.#colId = column;
     }
 
     connectedCallback() {
@@ -41,8 +39,6 @@ class Cell extends HTMLElement {
     getColumn() {
         return this.#colId;
     }
-
-
 }
 
 class Grid extends HTMLElement {
@@ -55,15 +51,14 @@ class Grid extends HTMLElement {
     connectedCallback() {
         this.classList.add("grid-box");
         this.#buildCells();
-        // this.#cellGrid = Array.from({length: 6}, () => Array(7).fill(0));
     }    
 
     #buildCells() {
         for (let i = 0; i < 6; ++i) {
             const currentRow = [];
             for (let j = 0; j < 7; ++j) {
-                const cell = new Cell(i, j);
-                currentRow.push(cell);
+                const cell = new Cell(j);
+                currentRow.push(cell);  
                 this.appendChild(cell);       
             }
             this.#cellGrid.push(currentRow);
