@@ -25,6 +25,15 @@ class Cell extends HTMLElement {
         }));
     }
 
+    setState(player) {
+        this.#state = player;
+        if (player === 1) {
+            this.classList.add("player-1");
+        } else {
+            this.classList.add("player-2");
+        }
+    }
+
     getState() {
         return this.#state;
     }
@@ -37,7 +46,7 @@ class Cell extends HTMLElement {
 }
 
 class Grid extends HTMLElement {
-    #cellGrid;
+    #cellGrid = [];
 
     constructor() {
         super();
@@ -46,20 +55,23 @@ class Grid extends HTMLElement {
     connectedCallback() {
         this.classList.add("grid-box");
         this.#buildCells();
-        this.#cellGrid = Array.from({length: 6}, () => Array(7).fill(0));
+        // this.#cellGrid = Array.from({length: 6}, () => Array(7).fill(0));
     }    
 
     #buildCells() {
         for (let i = 0; i < 6; ++i) {
+            const currentRow = [];
             for (let j = 0; j < 7; ++j) {
                 const cell = new Cell(i, j);
+                currentRow.push(cell);
                 this.appendChild(cell);       
             }
+            this.#cellGrid.push(currentRow);
         }
     }
 
     isFullColumn(column) {
-        if (this.#cellGrid[0][column] !== 0) {
+        if (this.#cellGrid[0][column].getState() !== 0) {
             return true;
         }
         return false;
@@ -80,7 +92,13 @@ class Grid extends HTMLElement {
     }
 
     handleTurn(column, player) {
-        
+        for (let i = 5; i >= 0; --i) {
+            const cell = this.#cellGrid[i][column];
+            if (cell.getState() === 0) {
+                cell.setState(player);
+                return;
+            }
+        }
     }
 }
 
